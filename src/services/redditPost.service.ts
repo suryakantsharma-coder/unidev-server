@@ -86,12 +86,16 @@ export interface RedditPostFilters {
   limit?: number;
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export async function listPosts(filters: RedditPostFilters) {
   const query: Record<string, unknown> = {};
 
   if (filters.search) query.$text = { $search: filters.search };
-  if (filters.communityName) query.communityName = filters.communityName;
-  if (filters.searchTerm) query.searchTerm = filters.searchTerm;
+  if (filters.communityName) query.communityName = { $regex: escapeRegex(filters.communityName), $options: 'i' };
+  if (filters.searchTerm) query.searchTerm = { $regex: escapeRegex(filters.searchTerm), $options: 'i' };
 
   if (filters.dateFrom || filters.dateTo) {
     const range: Record<string, Date> = {};

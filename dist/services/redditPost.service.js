@@ -48,14 +48,17 @@ async function bulkUpsertPosts(posts) {
     }
     return result;
 }
+function escapeRegex(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 async function listPosts(filters) {
     const query = {};
     if (filters.search)
         query.$text = { $search: filters.search };
     if (filters.communityName)
-        query.communityName = filters.communityName;
+        query.communityName = { $regex: escapeRegex(filters.communityName), $options: 'i' };
     if (filters.searchTerm)
-        query.searchTerm = filters.searchTerm;
+        query.searchTerm = { $regex: escapeRegex(filters.searchTerm), $options: 'i' };
     if (filters.dateFrom || filters.dateTo) {
         const range = {};
         if (filters.dateFrom)
