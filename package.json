@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node --no-deprecation dist/server.js",
-    "dev": "NODE_OPTIONS='--no-deprecation' tsx watch src/server.ts"
+    "dev": "tsx watch --no-deprecation src/server.ts"
   },
   "engines": {
     "node": ">=18.0.0"
