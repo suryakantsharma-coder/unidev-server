@@ -101,7 +101,7 @@ export async function listSocialLeads({ platform, status, search, from, to, page
         total: [{ $match: base }, ...byStatus, { $count: 'n' }],
         // Status counts ignore the status filter so every tab keeps its number
         followUps: [
-          { $match: { ...base, nextFollowUpAt: { $ne: null }, status: { $nin: ['won', 'closed'] } } },
+          { $match: { ...base, nextFollowUpAt: { $ne: null }, status: { $nin: ['won', 'rejected', 'closed'] } } },
           { $sort: { nextFollowUpAt: 1 } }, { $limit: 8 },
         ],
         // Status counts ignore the status filter so every tab keeps its number

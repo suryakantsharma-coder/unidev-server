@@ -1,7 +1,7 @@
 import { Schema, model, isValidObjectId } from 'mongoose';
 
 export const PLATFORMS = ['reddit', 'x', 'linkedin', 'other', 'hackernews'] as const;
-export const LEAD_STATUSES = ['active', 'contacted', 'replied', 'follow_up', 'won', 'closed'] as const;
+export const LEAD_STATUSES = ['active', 'contacted', 'replied', 'follow_up', 'won', 'rejected', 'closed'] as const;
 
 export type Platform = (typeof PLATFORMS)[number];
 export type SocialLeadStatus = (typeof LEAD_STATUSES)[number];
