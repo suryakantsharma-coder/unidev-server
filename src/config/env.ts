@@ -19,6 +19,27 @@ const envSchema = {
   LOG_TEST_DATA: process.env.LOG_TEST_DATA ?? '',
   WHATSAPP_ENABLED: process.env.WHATSAPP_ENABLED ?? '',
   CHROME_PATH: process.env.CHROME_PATH ?? '',
+
+  // Auth
+  JWT_SECRET: process.env.JWT_SECRET ?? 'change_this_secret_in_production',
+  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? '7d',
+
+  // Mailtrap (dashboard email sending — HTTP API, not SMTP)
+  MAILTRAP_API_KEY: process.env.MAILTRAP_API_KEY ?? '',
+  MAILTRAP_FROM:    process.env.MAILTRAP_FROM    ?? 'no-reply@unidevsolutions.in',
+
+  // WhatsApp Business Cloud API
+  WHATSAPP_PHONE_NUMBER_ID: process.env.WHATSAPP_PHONE_NUMBER_ID ?? '',
+  WHATSAPP_BUSINESS_ACCOUNT_ID: process.env.WHATSAPP_BUSINESS_ACCOUNT_ID ?? '',
+  WHATSAPP_ACCESS_TOKEN: process.env.WHATSAPP_ACCESS_TOKEN ?? '',
+  WHATSAPP_VERIFY_TOKEN: process.env.WHATSAPP_VERIFY_TOKEN ?? '',
+  WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET ?? '',
+
+  // Email sequence test mode — when enabled, delays are in minutes instead of days
+  SEQUENCE_TEST_MODE: process.env.SEQUENCE_TEST_MODE ?? '',
+
+  // Scraper ingest (e.g. Reddit posts) — shared secret for server-to-server calls
+  SCRAPER_API_KEY: process.env.SCRAPER_API_KEY ?? '',
 } as const;
 
 export const env = {
@@ -32,5 +53,6 @@ export const env = {
     envSchema.REALTIME_ENABLE_INPUT_TRANSCRIPTION,
   ),
   whatsappEnabled: /^(1|true|yes)$/i.test(envSchema.WHATSAPP_ENABLED),
+  sequenceTestMode: /^(1|true|yes)$/i.test(envSchema.SEQUENCE_TEST_MODE),
   chromePath: envSchema.CHROME_PATH || undefined,
 };
