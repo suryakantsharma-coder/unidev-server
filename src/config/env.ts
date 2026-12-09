@@ -40,6 +40,10 @@ const envSchema = {
 
   // Scraper ingest (e.g. Reddit posts) — shared secret for server-to-server calls
   SCRAPER_API_KEY: process.env.SCRAPER_API_KEY ?? '',
+  // Web push (VAPID keys: npx web-push generate-vapid-keys)
+  VAPID_PUBLIC_KEY:  process.env.VAPID_PUBLIC_KEY  ?? '',
+  VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY ?? '',
+  VAPID_SUBJECT:     process.env.VAPID_SUBJECT     ?? 'https://unidevsolutions.in',
 } as const;
 
 export const env = {

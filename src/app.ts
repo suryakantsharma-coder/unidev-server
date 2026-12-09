@@ -23,6 +23,7 @@ import emailSequenceRoutes from "./routes/emailSequence.routes";
 import redditPostRoutes from "./routes/redditPost.routes";
 import socialLeadRoutes from "./routes/socialLead.routes";
 import emailLeadRoutes from "./routes/emailLead.routes";
+import pushRoutes from "./routes/push.routes";
 import dailyTaskRoutes from "./routes/dailyTask.routes";
 import { apiRateLimiter } from "./middlewares/rateLimit.middleware";
 import {
@@ -103,6 +104,7 @@ app.use("/api/conversations", apiRateLimiter, conversationRoutes);
 app.use("/api/follow-ups", apiRateLimiter, followUpRoutes);
 app.use("/api/social-leads", apiRateLimiter, socialLeadRoutes);
 app.use("/api/email-leads", apiRateLimiter, emailLeadRoutes);
+app.use("/api/push", apiRateLimiter, pushRoutes);
 app.use("/api/tasks", apiRateLimiter, dailyTaskRoutes);
 
 // WhatsApp Cloud API (Meta)

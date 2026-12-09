@@ -12,6 +12,7 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@types/web-push": "^3.6.4",
     "axios": "^1.18.1",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
@@ -28,6 +29,7 @@
     "openai": "^4.52.0",
     "qrcode": "^1.5.4",
     "qrcode-terminal": "^0.12.0",
+    "web-push": "^4.0.0",
     "whatsapp-web.js": "^1.26.0",
     "xlsx": "^0.18.5",
     "zod": "^3.23.8"
