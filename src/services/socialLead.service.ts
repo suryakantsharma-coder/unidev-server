@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { PipelineStage, Types } from 'mongoose';
 import {
-  LeadTracking, RedditLead, HackerNewsLead, SCRAPED, scrapedFilter, LEAD_STATUSES, PLATFORMS, Platform, SocialLeadStatus,
+  LeadTracking, RedditLead, HackerNewsLead, XLead, SCRAPED, scrapedFilter, LEAD_STATUSES, PLATFORMS, Platform, SocialLeadStatus,
 } from '../models/SocialLead.model';
 
 export interface SocialLeadFilters {
@@ -19,6 +19,34 @@ export interface SocialLeadChanges {
   notes?: string;
   nextFollowUpAt?: Date | null;
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** `created` is ISO for Reddit / Hacker News but "Mon Dec 07 14:10:13 +0000 2026" for X */
+const postedAt = {
+  $ifNull: [
+    { $convert: { input: '$created', to: 'date', onError: null, onNull: null } },
+    {
+      $convert: {
+        input: {
+          $concat: [
+            { $substrCP: ['$created', 26, 4] }, '-',
+            { $switch: {
+              branches: MONTHS.map((m, i) => ({
+                case: { $eq: [{ $substrCP: ['$created', 4, 3] }, m] },
+                then: String(i + 1).padStart(2, '0'),
+              })),
+              default: '00',
+            } }, '-',
+            { $substrCP: ['$created', 8, 2] }, 'T',
+            { $substrCP: ['$created', 11, 8] }, 'Z',
+          ],
+        },
+        to: 'date', onError: null, onNull: null,
+      },
+    },
+  ],
+};
 
 /** One scraper collection joined with its tracking rows. */
 function scrapedLeads(platform: Platform): Exclude<PipelineStage, PipelineStage.Merge | PipelineStage.Out>[] {
@@ -49,7 +77,7 @@ function scrapedLeads(platform: Platform): Exclude<PipelineStage, PipelineStage.
       $project: {
         _id: 0, externalId: 1, platform: { $literal: platform },
         title: 1, text: 1, author: 1, url: 1, community: '$subreddit', flair: '$link_flair_text',
-        postedAt: { $convert: { input: '$created', to: 'date', onError: null, onNull: null } },
+        postedAt: postedAt,
         ...tracked,
       },
     },
@@ -61,6 +89,7 @@ function combinedLeads(): PipelineStage[] {
   return [
     ...scrapedLeads('reddit'),
     { $unionWith: { coll: HackerNewsLead.collection.name, pipeline: scrapedLeads('hackernews') as never } },
+    { $unionWith: { coll: XLead.collection.name, pipeline: scrapedLeads('x') as never } },
     {
       $unionWith: {
         coll: LeadTracking.collection.name,

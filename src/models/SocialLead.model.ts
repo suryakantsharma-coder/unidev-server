@@ -17,10 +17,16 @@ export const HackerNewsLead = model(
   new Schema({}, { strict: false, collection: 'hacker_news_leads', autoIndex: false, autoCreate: false }),
 );
 
+export const XLead = model(
+  'XLead',
+  new Schema({}, { strict: false, collection: 'x_leads', autoIndex: false, autoCreate: false }),
+);
+
 /** Platforms whose leads come from a scraper collection */
 export const SCRAPED: Partial<Record<(typeof PLATFORMS)[number], typeof RedditLead>> = {
   reddit: RedditLead,
   hackernews: HackerNewsLead,
+  x: XLead,
 };
 
 /** A scraped post by its own `id`, or by Mongo `_id` when it has none */
